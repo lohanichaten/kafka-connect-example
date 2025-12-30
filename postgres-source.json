@@ -1,0 +1,33 @@
+{
+    "name": "postgres-source",
+    "config": {
+        "connector.class": "io.confluent.connect.jdbc.JdbcSourceConnector",
+        "connection.url": "jdbc:postgresql://postgres:5432/ordersdb",
+        "connection.user": "admin",
+        "connection.password": "admin",
+        "mode": "incrementing",
+        "incrementing.column.name": "order_id",
+        "table.whitelist": "orders",
+        "topic.prefix": "orders_",
+        "poll.interval.ms": "2000",
+        "tasks.max": "1",
+        "key.converter": "io.confluent.connect.avro.AvroConverter",
+        "value.converter": "io.confluent.connect.avro.AvroConverter",
+        "key.converter.schema.registry.url": "http://schema-registry:8081",
+        "value.converter.schema.registry.url": "http://schema-registry:8081",
+        "key.converter.schemas.enable": "true",
+        "value.converter.schemas.enable": "true",
+        "numeric.mapping": "best_fit",
+        "transforms": "RaneameField,MaskSensitive",
+        "transforms.RaneameField.type": "org.apache.kafka.connect.transforms.ReplaceField$Value",
+        "transforms.RaneameField.renames": "customer_name:name",
+        "transforms.MaskSensitive.type": "org.apache.kafka.connect.transforms.MaskField$Value",
+        "transforms.MaskSensitive.fields": "amount",
+        "error.tolerance": "all",
+        "errors.log.enable": "true",
+        "errors.log.include.messages": "true",
+        "errors.log.include.stacktrace": "true",
+        "errors.deadletterqueue.topic.name": "dlq-orders",
+        "errors.deadletterqueue.context.headers.enable": "true"
+    }
+}
